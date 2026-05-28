@@ -10,8 +10,15 @@ const userRoutes = require("./routes/userRoutes");
 const app = express();
 connectDB();
 
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:3000" }));
-app.use(express.json());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "https://pinvault-rho.vercel.app",
+    ],
+    credentials: true,
+  })
+);app.use(express.json());
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
